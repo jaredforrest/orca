@@ -71,7 +71,7 @@ class OrcaModifierManager:
         # Event handlers for input devices being plugged in/unplugged.
         display = Gdk.Display.get_default()  # pylint: disable=no-value-for-parameter
         if display is not None:
-            device_manager = display.get_device_manager()
+            device_manager = display.get_default_seat()
             device_manager.connect("device-added", self._on_device_changed)
             device_manager.connect("device-removed", self._on_device_changed)
         else:

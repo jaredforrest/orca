@@ -32,10 +32,12 @@ from dasbus.connection import SessionMessageBus
 
 gi.require_version("Atspi", "2.0")
 gi.require_version("Gdk", "3.0")
+gi.require_version("GLibUnix", "2.0")
 from gi.repository import (
     Atspi,
     Gdk,  # pylint: disable=no-name-in-module
     GLib,
+    GLibUnix,
 )
 
 from . import (
@@ -180,10 +182,10 @@ def _setup_signal_handlers():
         (signal.SIGHUP, _glib_reload_handler),
         (signal.SIGUSR1, _glib_show_preferences_handler),
     ):
-        GLib.unix_signal_add(GLib.PRIORITY_HIGH, signum, handler)
+        GLibUnix.signal_add(GLib.PRIORITY_HIGH, signum, handler)
 
     # We have historically shut down gracefully on SIGQUIT and want to continue doing so.
-    # But GLib.unix_signal_add only supports SIGHUP/SIGINT/SIGTERM/SIGUSR1/SIGUSR2/SIGWINCH,
+    # But GLibUnix.signal_add only supports SIGHUP/SIGINT/SIGTERM/SIGUSR1/SIGUSR2/SIGWINCH,
     # so SIGQUIT uses a raw handler that defers the shutdown to the main loop.
     def _quit_on_signal(_signum, _frame):
         GLib.idle_add(_glib_shutdown_handler, priority=GLib.PRIORITY_HIGH)

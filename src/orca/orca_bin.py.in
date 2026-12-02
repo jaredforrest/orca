@@ -399,4 +399,9 @@ def main() -> int:
     return orca.main()
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    finally:
+        if debug.debugFile is not None:
+            debug.debugFile.close()
+            debug.debugFile = None

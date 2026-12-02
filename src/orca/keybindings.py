@@ -101,7 +101,7 @@ def get_keycodes(keysym: str) -> tuple[int, int]:
         return (0, 0)
 
     if keysym not in _keycode_cache:
-        keymap = Gdk.Keymap.get_default()  # pylint: disable=no-value-for-parameter
+        keymap = Gdk.Keymap.get_for_display(Gdk.Display.get_default())  # pylint: disable=no-value-for-parameter
 
         # Find the numerical value of the keysym
         #
